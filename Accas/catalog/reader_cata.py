@@ -266,8 +266,11 @@ class ReaderCata(ReaderCataCommun):
                     self.cata.fileModeleMetier = ( os.path.dirname(self.cataFile) + "/" + nomCataXsd + ".xsd")
                    
                     if debug : print ('nomCataXsd , pathCata ',nomCataXsd,pathCata)
-                    import imp
-                    modeleMetier = imp.load_source(nomCataXsd, pathCata)
+                    import importlib.util
+                    spec = importlib.util.spec_from_file_location(nomCataXsd, pathCata)
+                    modeleMetier = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(modeleMetier)
+                    sys.modules[nomCataXsd] = modeleMetier
                     if debug : print ('modeleMetier', modeleMetier)
                     try:
                         monObjetAnnotation = getattr(modeleMetier, "PNEFdico")
