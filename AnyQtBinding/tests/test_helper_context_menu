@@ -1,0 +1,16 @@
+from efiAnyQt import ( QApplication, QWidget, Qt, setContextMenuPolicy,)
+import sys
+
+
+def test_context_menu_policy_helper():
+    app = QApplication.instance() or QApplication(sys.argv)
+    w = QWidget()
+
+    # Qt5-style
+    if hasattr(Qt, "CustomContextMenu"):
+        setContextMenuPolicy(w, Qt.CustomContextMenu)
+    else:
+        setContextMenuPolicy(
+            w,
+            Qt.ContextMenuPolicy.CustomContextMenu
+        )
